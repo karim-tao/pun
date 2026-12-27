@@ -41,6 +41,11 @@
 //! (`staticMethod.notFound` on a static call that `__callStatic` alone backs: `Str`, `Arr` and `Rule`, a class of its
 //! own that uses `Macroable` or declares `__callStatic`, and Carbon) has errors from PHPStan 2.3.5 with Larastan 3.14.0
 //! at level 8 in Larastan's checkout, the case file loaded as a bootstrap file so Larastan reads its classes' macros.
+//! Type/PunUnreadMacrosTest.json (macros Larastan sees at runtime and Pun can't read: a mixin or a closure in a
+//! variable, a computed name; the class stays unchecked, beside one whose macros Pun reads) has its error from PHPStan
+//! 2.4.1 with Larastan 3.16.0 at level 8 in a Laravel 13.49 app, the case file loaded as a bootstrap file.
+//! Type/PunUnreadClassMacrosTest.json (`$class::macro()` in a loop over classes, which leaves every class unchecked) has
+//! its errors, none, from the same setup.
 //! Type/PunGenericScopeClosuresTest.json (closures sent to `where()` and
 //! `whereHas()` in scopes generic in their model, where `builder-of<TModel, 'rel'>` holds a template) has errors from
 //! PHPStan 2.3.7 with Larastan 3.15.0 at level 8 in a Laravel 13 app. Type/PunObjectShapesTest.json (classes passed

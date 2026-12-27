@@ -48,7 +48,7 @@ pub(crate) use forwards::{late_builder, method_type};
 pub(super) use helpers::{
     AbortIf, ContainerOffsets, Functions as HelperFunctions, Methods as HelperMethods,
 };
-pub(super) use macros::{Macros, macro_method};
+pub(super) use macros::{Macros, has_unread_macros, macro_method};
 
 pub(super) fn where_segments(finder: &str) -> Vec<&str> {
     let bytes = finder.as_bytes();

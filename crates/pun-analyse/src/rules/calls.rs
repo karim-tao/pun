@@ -525,10 +525,12 @@ pub(super) fn check_static_method<'arena>(
         // From level 1, `__callStatic` makes no static method exist: Larastan finds one only as a registered macro
         // (MacroMethodsClassReflectionExtension, answered above), on a facade's root (FacadesMethodsExtension) or on a
         // model's builder (ModelForwardsCallsExtension, which `method_of` below resolves, #299), so `Str::slugg()` is
-        // undefined.
+        // undefined. Larastan runs the app and sees every macro, so a class with one Pun can't read stays unchecked.
         if !known
             && (c.level == 0
-                || call.is_some() && super::larastan::facade_root_finds(c, class, name.value))
+                || call.is_some()
+                    && (super::larastan::facade_root_finds(c, class, name.value)
+                        || super::larastan::has_unread_macros(c, class)))
             && members::method(c, class, b"__callStatic").is_some()
             || call.is_some()
                 && !matches!(
