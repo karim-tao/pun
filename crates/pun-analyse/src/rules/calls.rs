@@ -522,14 +522,13 @@ pub(super) fn check_static_method<'arena>(
         {
             return;
         }
-        // Larastan's ModelForwardsCallsExtension finds a model's static call only on its builder, which `method_of`
-        // below resolves, so a model's `__callStatic` accepts nothing more (#299).
+        // From level 1, `__callStatic` makes no static method exist: Larastan finds one only as a registered macro
+        // (MacroMethodsClassReflectionExtension, answered above), on a facade's root (FacadesMethodsExtension) or on a
+        // model's builder (ModelForwardsCallsExtension, which `method_of` below resolves, #299), so `Str::slugg()` is
+        // undefined.
         if !known
             && (c.level == 0
-                || call.is_some()
-                    && c.larastan.is_some()
-                    && !super::larastan::is_model(c, class)
-                    && !super::larastan::facade_root_lacks(c, class, name.value))
+                || call.is_some() && super::larastan::facade_root_finds(c, class, name.value))
             && members::method(c, class, b"__callStatic").is_some()
             || call.is_some()
                 && !matches!(

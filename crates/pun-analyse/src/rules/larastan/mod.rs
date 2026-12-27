@@ -41,7 +41,7 @@ pub(super) use console::Types as ConsoleTypes;
 pub(super) use extensions::{Functions as AppFunctions, Methods as AppMethods};
 pub(super) use factories::has_magic_method as factory_magic_method;
 pub(super) use forwards::{
-    ModelForwards, ScopeStaticCalls, Tap, builder_name, facade_mixin_method, facade_root_lacks,
+    ModelForwards, ScopeStaticCalls, Tap, builder_name, facade_mixin_method, facade_root_finds,
     with_method_class,
 };
 pub(crate) use forwards::{late_builder, method_type};

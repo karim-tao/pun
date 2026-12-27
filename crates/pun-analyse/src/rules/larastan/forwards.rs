@@ -1127,7 +1127,7 @@ fn facade_mixin(
 
 /// FacadesMethodsExtension finds a facade's static method on its root's native methods, so a call that neither the
 /// facade's `@method` tags nor its root declare is undefined. A root Pun cannot resolve keeps the call unchecked.
-pub(crate) fn facade_root_lacks(
+pub(crate) fn facade_root_finds(
     c: &super::super::Checker,
     class: &mago_codex::metadata::class_like::ClassLikeMetadata,
     method: &[u8],
@@ -1143,7 +1143,7 @@ pub(crate) fn facade_root_lacks(
         .map(|root| String::from_utf8_lossy(root.as_bytes()).into_owned())
         .or_else(|| larastan.macros.facade_root(&larastan.app, &facade))
         .and_then(|root| c.codebase.get_class_like(root.as_bytes()))
-        .is_some_and(|root| super::super::members::method(c, root, method).is_none())
+        .is_none_or(|root| super::super::members::method(c, root, method).is_some())
 }
 
 /// The root that larastan/app.rs `facade_mixins()` found: a mixin with the facade's own span, for its native methods
