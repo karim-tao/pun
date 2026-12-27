@@ -37,7 +37,11 @@
 //! method that neither a facade's `@method` tags nor its root declare) has errors from PHPStan 2.3.7 with Larastan
 //! 3.15.0 at level 8 in a Laravel 13 app. Type/PunModelStaticMethodsTest.json (`staticMethod.notFound` on a model's
 //! static call that its builder, custom builder and scopes don't declare, though Model has `__callStatic`) has errors
-//! from PHPStan 2.3.7 with Larastan 3.15.0 at level 8 in a Laravel 13.45.0 app. Type/PunGenericScopeClosuresTest.json (closures sent to `where()` and
+//! from PHPStan 2.3.7 with Larastan 3.15.0 at level 8 in a Laravel 13.45.0 app. Type/PunMagicStaticMethodsTest.json
+//! (`staticMethod.notFound` on a static call that `__callStatic` alone backs: `Str`, `Arr` and `Rule`, a class of its
+//! own that uses `Macroable` or declares `__callStatic`, and Carbon) has errors from PHPStan 2.3.5 with Larastan 3.14.0
+//! at level 8 in Larastan's checkout, the case file loaded as a bootstrap file so Larastan reads its classes' macros.
+//! Type/PunGenericScopeClosuresTest.json (closures sent to `where()` and
 //! `whereHas()` in scopes generic in their model, where `builder-of<TModel, 'rel'>` holds a template) has errors from
 //! PHPStan 2.3.7 with Larastan 3.15.0 at level 8 in a Laravel 13 app. Type/PunObjectShapesTest.json (classes passed
 //! to an `object{...}` shape and a template bound to one: `@property` tags only with `__get`, Larastan's model
